@@ -1,0 +1,2 @@
+https://s3.us-east-1.amazonaws.com/example-bucket/object.txt
+https://s3.amazonaws.com/example-bucket/object.txt
