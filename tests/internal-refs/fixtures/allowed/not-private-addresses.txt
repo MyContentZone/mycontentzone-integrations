@@ -1,0 +1,5 @@
+Documentation addresses 192.0.2.1 and 198.51.100.20 and 203.0.113.10 are public documentation ranges.
+Boundaries 172.15.255.255 and 172.32.0.1 sit outside the middle private block.
+A version number 10.2.3 is not an address.
+Three octets 192.168.1 are not an address.
+Invalid octet 10.1.2.256 is not an address.

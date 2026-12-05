@@ -1,0 +1,193 @@
+{
+  "help": [
+    "Edit this file to change what the internal-reference check blocks or allows. It is the only policy file.",
+    "The scanner joins host parts with '.' and regex parts with an empty string at runtime, so this file does not contain a literal blocked account id, resource name, or internal host.",
+    "excludePathPrefixes are relative to the repository root. tests/internal-refs/fixtures/ is excluded on purpose: it holds obviously fake samples so the tests can prove each rule fires. Do not put real values there, and do not add exclusions to hide a finding.",
+    "A normal scan covers tracked files and untracked files that are not gitignored. The fixture directory stays excluded either way.",
+    "localhost and 127.0.0.1 are intentionally not blocked, including when a port is present. They are listed in ignoredHosts and ignoredIps so that choice stays visible.",
+    "Allowlisted public addresses, any path: the apex product host, its www host, example.com, example.org, example.net (and subdomains), github.com, and the documentation hosts below.",
+    "The app host is allowlisted only with no path, or with a path under /api/public/v1, /mcp, /oauth, /.well-known, or /developers. Other paths on that host are blocked. Other subdomains of the product are blocked.",
+    "github.com is allowlisted as a whole host, including github.com/MyContentZone and links to other public GitHub projects. githubOrganizationPath records the organization prefix this repo is expected to use.",
+    "Hostname allowlist entries do not excuse an account id, a resource name, a storage URI, or a private address sitting on an otherwise allowed page."
+  ],
+  "excludePathPrefixes": [
+    "tests/internal-refs/fixtures/"
+  ],
+  "awsAccountId": {
+    "digits": 12,
+    "contextRadius": 160,
+    "contextWords": [
+      { "word": "aws", "mode": "token" },
+      { "word": "account", "mode": "prefix" },
+      { "word": "arn", "mode": "token" },
+      { "word": "iam", "mode": "token" }
+    ],
+    "rule": "aws-account-id",
+    "category": "aws-account-id",
+    "message": "12-digit number next to an AWS-related word"
+  },
+  "regexRules": [
+    {
+      "rule": "arn",
+      "category": "arn",
+      "message": "Amazon Resource Name",
+      "parts": [
+        "\\barn:",
+        "aws[a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9*]{0,12}:[^\\s'\"<>]{1,400}"
+      ]
+    },
+    {
+      "rule": "s3-uri",
+      "category": "s3",
+      "message": "S3 URI",
+      "parts": [
+        "(?<![a-z0-9])s3:",
+        "//[a-z0-9][a-z0-9.-]{1,61}[a-z0-9](?![a-z0-9.-])"
+      ]
+    },
+    {
+      "rule": "s3-virtual-host",
+      "category": "s3",
+      "message": "S3 virtual-hosted hostname",
+      "parts": [
+        "(?<![a-z0-9.-])[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]",
+        "\\.s3(?:[.-][a-z0-9-]+)*\\.",
+        "amazonaws",
+        "\\.com(?![a-z0-9.-])"
+      ]
+    },
+    {
+      "rule": "s3-path-host",
+      "category": "s3",
+      "message": "S3 path-style hostname",
+      "parts": [
+        "(?<![a-z0-9.-])s3(?:[.-][a-z0-9-]+)*\\.",
+        "amazonaws",
+        "\\.com\\/[a-z0-9][a-z0-9.-]{1,61}[a-z0-9](?![a-z0-9.-])"
+      ]
+    },
+    {
+      "rule": "s3-bucket-assignment",
+      "category": "s3",
+      "message": "S3 bucket assignment",
+      "parts": [
+        "(?:^|[^a-z0-9_])(?:(?:s3[_-]?)?bucket(?:[_-]?name)?)\\s*[:=]\\s*['\"]?[a-z0-9][a-z0-9.-]{1,61}[a-z0-9](?![a-z0-9.-])"
+      ]
+    }
+  ],
+  "privateIpv4": {
+    "rule": "private-ip",
+    "category": "private-ip",
+    "message": "Private IPv4 address",
+    "ranges": [
+      { "first": 10 },
+      { "first": 172, "secondMin": 16, "secondMax": 31 },
+      { "first": 192, "second": 168 }
+    ]
+  },
+  "ignoredHosts": ["localhost"],
+  "ignoredIps": ["127.0.0.1"],
+  "blockedHostSubstrings": [
+    {
+      "parts": ["social", "mediahub"],
+      "rule": "host-socialmediahub",
+      "category": "disallowed-host",
+      "message": "Hostname contains a non-public product name"
+    }
+  ],
+  "blockedHostSuffixes": [
+    {
+      "parts": ["amazonaws", "com"],
+      "rule": "host-amazonaws",
+      "category": "internal-hostname",
+      "message": "AWS service endpoint hostname"
+    },
+    {
+      "parts": ["compute", "internal"],
+      "rule": "host-compute-internal",
+      "category": "internal-hostname",
+      "message": "Compute internal DNS name"
+    },
+    {
+      "parts": ["cloudfront", "net"],
+      "rule": "host-cloudfront",
+      "category": "internal-hostname",
+      "message": "CloudFront hostname"
+    },
+    {
+      "parts": ["internal"],
+      "rule": "host-internal",
+      "category": "internal-hostname",
+      "message": "Internal DNS name"
+    },
+    {
+      "parts": ["local"],
+      "rule": "host-local",
+      "category": "internal-hostname",
+      "message": "Local DNS name"
+    }
+  ],
+  "productDomains": [
+    {
+      "domain": ["mycontentzone", "io"],
+      "rule": "host-mycontentzone",
+      "category": "disallowed-host",
+      "message": "Non-public product hostname",
+      "allowExactHosts": [
+        ["mycontentzone", "io"],
+        ["www", "mycontentzone", "io"]
+      ],
+      "restrictedHosts": [
+        {
+          "host": ["app", "mycontentzone", "io"],
+          "allowBareHost": true,
+          "pathPrefixes": [
+            "/api/public/v1",
+            "/mcp",
+            "/oauth",
+            "/.well-known",
+            "/developers"
+          ]
+        }
+      ]
+    }
+  ],
+  "allowlist": {
+    "hostSuffixes": [
+      { "parts": ["example", "com"] },
+      { "parts": ["example", "org"] },
+      { "parts": ["example", "net"] }
+    ],
+    "hosts": [
+      "github.com",
+      "www.github.com",
+      "docs.github.com",
+      "raw.githubusercontent.com",
+      "objects.githubusercontent.com",
+      "developer.mozilla.org",
+      "nodejs.org",
+      "www.npmjs.com",
+      "docs.npmjs.com",
+      "json-schema.org",
+      "www.w3.org",
+      "w3.org",
+      "datatracker.ietf.org",
+      "www.rfc-editor.org",
+      "rfc-editor.org",
+      "schema.org",
+      "www.schema.org",
+      "developer.chrome.com",
+      "learn.microsoft.com",
+      "docs.microsoft.com",
+      "go.dev",
+      "pkg.go.dev",
+      "docs.python.org",
+      "www.python.org",
+      "doc.rust-lang.org",
+      "docs.rs",
+      "docs.aws.amazon.com",
+      "aws.amazon.com"
+    ],
+    "githubOrganizationPath": "/MyContentZone"
+  }
+}

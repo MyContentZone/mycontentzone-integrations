@@ -1,0 +1,30 @@
+{
+  "blocked": [
+    { "file": "aws-account-id.txt", "rule": "aws-account-id", "min": 3 },
+    { "file": "arn.txt", "rule": "arn", "min": 3 },
+    { "file": "s3-uri.txt", "rule": "s3-uri", "min": 1 },
+    { "file": "s3-virtual-host.txt", "rule": "s3-virtual-host", "min": 1 },
+    { "file": "s3-regional-virtual-host.txt", "rule": "s3-virtual-host", "min": 2 },
+    { "file": "s3-legacy-virtual-host.txt", "rule": "s3-virtual-host", "min": 1 },
+    { "file": "s3-path-host.txt", "rule": "s3-path-host", "min": 2 },
+    { "file": "s3-bucket-assignment.txt", "rule": "s3-bucket-assignment", "min": 3 },
+    { "file": "host-amazonaws.txt", "rule": "host-amazonaws", "min": 1 },
+    { "file": "host-compute-internal.txt", "rule": "host-compute-internal", "min": 1 },
+    { "file": "host-internal.txt", "rule": "host-internal", "min": 2 },
+    { "file": "host-local.txt", "rule": "host-local", "min": 1 },
+    { "file": "host-cloudfront.txt", "rule": "host-cloudfront", "min": 1 },
+    { "file": "private-ip-10.txt", "rule": "private-ip", "min": 1 },
+    { "file": "private-ip-172.txt", "rule": "private-ip", "min": 2 },
+    { "file": "private-ip-192.txt", "rule": "private-ip", "min": 1 },
+    { "file": "host-mycontentzone-subdomain.txt", "rule": "host-mycontentzone", "min": 3 },
+    { "file": "host-app-disallowed-path.txt", "rule": "host-mycontentzone", "min": 4 },
+    { "file": "host-socialmediahub.txt", "rule": "host-socialmediahub", "min": 2 }
+  ],
+  "allowed": [
+    "public-urls.txt",
+    "localhost.txt",
+    "twelve-digits-without-aws-context.txt",
+    "not-private-addresses.txt",
+    "docs-hosts.txt"
+  ]
+}

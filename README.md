@@ -18,6 +18,10 @@ Developer guides will live at [mycontentzone.io/developers](https://mycontentzon
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests are checked for internal hostnames, cloud identifiers, and secrets.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

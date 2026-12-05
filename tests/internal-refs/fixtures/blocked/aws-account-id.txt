@@ -1,0 +1,3 @@
+The example uses aws account 123456789012 in this sentence.
+123456789012 is the iam principal for the example role.
+aws_account_id = "123456789012"

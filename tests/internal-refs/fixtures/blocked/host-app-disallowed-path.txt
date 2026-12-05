@@ -1,0 +1,4 @@
+https://app.mycontentzone.io/admin
+https://app.mycontentzone.io/api/v1
+https://app.mycontentzone.io/api/public/v2
+https://app.mycontentzone.io/api/public/v1evil

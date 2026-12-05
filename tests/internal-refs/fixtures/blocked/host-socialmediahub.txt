@@ -1,0 +1,2 @@
+https://files.socialmediahub.io/assets/logo.png
+https://api.socialmediahub.example.com/v1

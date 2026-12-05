@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Scan the repo for internal-only references. No network.
+# Policy lives in scripts/internal-refs.config.json. See CONTRIBUTING.md.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+exec node "$root/scripts/internal-refs.mjs" "$@"
