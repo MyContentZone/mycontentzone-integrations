@@ -1,0 +1,8 @@
+# Copy this stanza into ~/.grok/config.toml.
+# Do not put a real key in this file. Grok expands ${MYCONTENTZONE_API_KEY}
+# from the environment when it loads the config.
+# https://docs.x.ai/build/features/mcp-servers
+
+[mcp_servers.mycontentzone]
+url = "https://app.mycontentzone.io/mcp"
+headers = { "Authorization" = "Bearer ${MYCONTENTZONE_API_KEY}" }

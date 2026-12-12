@@ -1,0 +1,3 @@
+# Official Python SDK for the xAI API.
+# https://docs.x.ai/developers/quickstart
+xai-sdk>=1.21.0
