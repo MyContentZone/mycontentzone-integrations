@@ -26,6 +26,14 @@ def env_value(name: str) -> str:
     return os.environ.get(name, "").strip()
 
 
+def redact_secrets(text: str) -> str:
+    """Remove both API keys from text this script prints."""
+    secrets = [env_value("XAI_API_KEY"), env_value("MYCONTENTZONE_API_KEY")]
+    for secret in sorted((value for value in secrets if value), key=len, reverse=True):
+        text = text.replace(secret, "[redacted]")
+    return text
+
+
 def main() -> int:
     xai_key = env_value("XAI_API_KEY")
     content_key = env_value("MYCONTENTZONE_API_KEY")
@@ -85,9 +93,5 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except Exception as exc:
-        secret = env_value("MYCONTENTZONE_API_KEY")
-        message = str(exc)
-        if secret:
-            message = message.replace(secret, "[redacted]")
-        print(message, file=sys.stderr)
+        print(redact_secrets(f"{type(exc).__name__}: {exc}"), file=sys.stderr)
         raise SystemExit(1) from None

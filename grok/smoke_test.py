@@ -5,7 +5,8 @@ initialize, then tools/list, then one read-only list-posts call.
 Reads MYCONTENTZONE_API_KEY from the environment. Does not call xAI.
 
 The default server is https://app.mycontentzone.io/mcp.
-Set MYCONTENTZONE_MCP_URL to point somewhere else.
+Set MYCONTENTZONE_MCP_URL to another https:// address.
+http:// is allowed only for localhost, 127.0.0.1, or ::1.
 Set MYCONTENTZONE_SMOKE_TOOL to force a tool name.
 """
 
@@ -17,6 +18,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 
 DEFAULT_URL = "https://app.mycontentzone.io/mcp"
 CLIENT_NAME = "mycontentzone-grok-smoke"
@@ -38,6 +40,7 @@ WRITE_WORDS = (
 )
 MAX_BODY = 1_000_000
 TIMEOUT = 60
+LOCAL_HTTP_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
 
 class SmokeFailure(Exception):
@@ -57,6 +60,20 @@ class SmokeFailure(Exception):
 
 def env_value(name: str) -> str:
     return os.environ.get(name, "").strip()
+
+
+def mcp_url_problem(url: str) -> str | None:
+    """Return an error message when the URL would send the key in the clear, or is not http(s)."""
+    parsed = urlparse(url)
+    host = parsed.hostname
+    if parsed.scheme == "https" and host:
+        return None
+    if parsed.scheme == "http" and host in LOCAL_HTTP_HOSTS:
+        return None
+    return (
+        "MYCONTENTZONE_MCP_URL must use https://. "
+        "http:// is allowed only for localhost, 127.0.0.1, or ::1."
+    )
 
 
 def redact(text: str, secret: str) -> str:
@@ -421,8 +438,9 @@ def main() -> int:
         print("Set MYCONTENTZONE_API_KEY.", file=sys.stderr)
         return 2
     url = env_value("MYCONTENTZONE_MCP_URL") or DEFAULT_URL
-    if not url.startswith("https://") and not url.startswith("http://"):
-        print("MYCONTENTZONE_MCP_URL must be an http or https URL.", file=sys.stderr)
+    problem = mcp_url_problem(url)
+    if problem:
+        print(problem, file=sys.stderr)
         return 2
 
     client = McpClient(url, api_key)

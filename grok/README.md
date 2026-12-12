@@ -117,7 +117,7 @@ python grok/smoke_test.py
 
 It sends `initialize`, then `notifications/initialized`, then `tools/list`, then one read-only call that lists posts. It prefers a tool named `list_posts`, `list-posts`, or `listPosts`. If none of those exist, it uses a tool whose name contains both "list" and "post". Set `MYCONTENTZONE_SMOKE_TOOL` to the exact tool name if the server uses another one. The script refuses to call a tool whose name looks like create, schedule, publish, reschedule, or cancel unless you set that variable yourself.
 
-The default address is `https://app.mycontentzone.io/mcp`. `MYCONTENTZONE_MCP_URL` overrides it. The script reads keys only from the environment.
+The default address is `https://app.mycontentzone.io/mcp`. `MYCONTENTZONE_MCP_URL` can point at another `https://` address. `http://` is allowed only for `localhost`, `127.0.0.1`, or `::1`, so the key is not sent in the clear to a remote server. The script reads keys only from the environment.
 
 When this guide was written, a request to that address still returned the normal website rather than MCP. The script reports that and stops.
 
