@@ -1,0 +1,7 @@
+{
+  "type": "mcp",
+  "server_url": "https://app.mycontentzone.io/mcp",
+  "server_label": "mycontentzone",
+  "server_description": "MyContentZone scheduling. List connected accounts and posts. Get one post. Create a post, schedule it, or publish it now. Reschedule or cancel a post. Media upload is not available.",
+  "authorization": "Bearer <MyContentZone API key>"
+}

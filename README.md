@@ -12,6 +12,10 @@ This repository will hold:
 
 The public API and hosted MCP server are part of the MyContentZone product. Status: **coming soon**.
 
+## Grok
+
+Connect Grok to MyContentZone with the guide in [grok/README.md](grok/README.md). It covers creating an API key in Settings under API keys, and connecting that key in Grok. Once the hosted MCP server is on, you can ask Grok to schedule a post. The server is not switched on yet, so the connection will not answer until then.
+
 ## Documentation
 
 Developer guides will live at [mycontentzone.io/developers](https://mycontentzone.io/developers) (planned).
